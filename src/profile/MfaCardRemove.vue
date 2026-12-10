@@ -1,11 +1,18 @@
 <template>
-  <v-btn color="error" variant="outlined" @click="remove(mfaId, keyId)">
-    {{ $t('global.button.remove') }}
-  </v-btn>
+  <v-tooltip :disabled="!isLastMfa()" location="top">
+    <template #activator="{ props }">
+      <!-- aria-disabled leaves the button focusable and hoverable so its tooltip can say why removal is blocked -->
+      <v-btn v-bind="props" :aria-disabled="isLastMfa()" color="error" variant="outlined" @click="remove(mfaId, keyId)">
+        {{ $t('global.button.remove') }}
+      </v-btn>
+    </template>
+
+    {{ $t('2sv.remove.dontRemoveLastOne') }}
+  </v-tooltip>
 </template>
 
 <script>
-import { mfa, remove, removeWebauthn } from '@/global/mfa'
+import { isLastMfa, remove, removeWebauthn } from '@/global/mfa'
 
 export default {
   props: {
@@ -20,18 +27,20 @@ export default {
     },
   },
   methods: {
+    isLastMfa,
+    // the click still arrives on an aria-disabled button, so it has to be turned away here
     async remove(mfaId, keyId) {
-      const content = mfa.numVerified == 1 ? '2sv.remove.lastOne' : 'global.areYouSure'
-
-      if (confirm(this.$t(content))) {
-        if (keyId) {
-          await removeWebauthn(mfaId, keyId)
-        } else {
-          await remove(mfaId)
-        }
-
-        this.$router.go() // needs to result in a page reload since the password expiration is affected by the absence or presence of an mfa.
+      if (isLastMfa() || !confirm(this.$t('global.areYouSure'))) {
+        return
       }
+
+      if (keyId) {
+        await removeWebauthn(mfaId, keyId)
+      } else {
+        await remove(mfaId)
+      }
+
+      this.$router.go() // needs to result in a page reload since the password expiration is affected by the absence or presence of an mfa.
     },
   },
 }
