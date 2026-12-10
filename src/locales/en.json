@@ -317,8 +317,7 @@
     },
     "change": {
       "header": "Lost or new",
-      "info": "If you have lost your {0} or gotten a new one, you need to remove the device from your account before configuring a new one. Would you like to go ahead and remove your existing device?  You will have the option to configure a new one in the next step.",
-      "lastOne": "This is your last 2SV, removing it will cause your password to expire sooner."
+      "info": "If you have lost your {0} or gotten a new one, you need to remove the device from your account before configuring a new one. Would you like to go ahead and remove your existing device?  You will have the option to configure a new one in the next step."
     },
     "removed": {
       "header": "Removed",
@@ -328,7 +327,7 @@
       }
     },
     "remove": {
-      "lastOne": "This is your last 2SV, are you absolutely sure you want to remove it?  This will cause your password to expire sooner."
+      "dontRemoveLastOne": "Please add another 2-step verification method before removing this one."
     }
   }
 }
