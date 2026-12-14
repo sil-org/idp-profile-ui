@@ -4,10 +4,6 @@
       {{ $t('2sv.change.header') }}
     </template>
 
-    <v-alert :model-value="isLastOne" type="error" icon="mdi-alert">
-      <span>{{ $t('2sv.change.lastOne') }}</span>
-    </v-alert>
-
     <p class="py-4">
       {{ $t('2sv.change.info', [label]) }}
     </p>
@@ -33,7 +29,6 @@ export default {
   name: 'Change2SV',
   data: () => ({
     requested: {},
-    isLastOne: mfa.numVerified === 1,
   }),
   computed: {
     label: (vm) => vm.requested?.label || '2SV',

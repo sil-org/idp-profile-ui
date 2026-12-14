@@ -317,8 +317,7 @@
     },
     "change": {
       "header": "Perdu ou nouveau",
-      "info": "Si vous avez perdu votre {0} ou si vous en avez obtenu un nouveau, vous devez supprimer l'appareil de votre compte avant d'en configurer un nouveau. Souhaitez-vous supprimer votre appareil existant? Vous aurez la possibilité d'en configurer un nouveau à l'étape suivante.",
-      "lastOne": "Ceci est votre dernier 2SV. Si vous le supprimez, votre mot de passe expirera plus tôt."
+      "info": "Si vous avez perdu votre {0} ou si vous en avez obtenu un nouveau, vous devez supprimer l'appareil de votre compte avant d'en configurer un nouveau. Souhaitez-vous supprimer votre appareil existant? Vous aurez la possibilité d'en configurer un nouveau à l'étape suivante."
     },
     "removed": {
       "header": "Supprimé",
@@ -328,7 +327,7 @@
       }
     },
     "remove": {
-      "lastOne": "Ceci est votre dernier 2SV, êtes-vous absolument sûr de vouloir l'enlever? Cela va faire expirer votre mot de passe plus tôt."
+      "dontRemoveLastOne": "Veuillez ajouter une autre méthode de vérification en deux étapes avant de supprimer celle-ci."
     }
   }
 }

@@ -317,8 +317,7 @@
     },
     "change": {
       "header": "Perdido o nuevo",
-      "info": "Si ha perdido su {0} o ha obtenido un nuevo, debe eliminar el dispositivo de su cuenta antes de configurar el nuevo. ¿Se gustaría seguir adelante y eliminar tu dispositivo existente? Tendrá la opción de configurar un nuevo en el siguiente paso.",
-      "lastOne": "Este es su último verificacion de dos pasos, eliminarlo hará que su contraseña caduque antes."
+      "info": "Si ha perdido su {0} o ha obtenido un nuevo, debe eliminar el dispositivo de su cuenta antes de configurar el nuevo. ¿Se gustaría seguir adelante y eliminar tu dispositivo existente? Tendrá la opción de configurar un nuevo en el siguiente paso."
     },
     "removed": {
       "header": "Eliminado",
@@ -328,7 +327,7 @@
       }
     },
     "remove": {
-      "lastOne": "Este es su último verificacion de dos pasos. ¿Está absolutamente seguro de que desea eliminarlo? Esto hará que su contraseña vencera mas antes."
+      "dontRemoveLastOne": "Agregue otro método de verificación en dos pasos antes de eliminar este."
     }
   }
 }

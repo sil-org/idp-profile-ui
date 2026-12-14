@@ -9,6 +9,22 @@ export const mfa = reactive({
   numVerified: 0,
 })
 
+// removals whose DELETE is still in flight; they have not left numVerified yet
+const pending = reactive({ removals: 0 })
+
+// A user must always keep at least one 2SV method (backup codes count), so the last one cannot be removed.
+export const isLastMfa = () => mfa.numVerified - pending.removals <= 1
+
+const removing = async (deleteIt) => {
+  pending.removals++
+  try {
+    await deleteIt()
+    mfa.numVerified--
+  } finally {
+    pending.removals--
+  }
+}
+
 export const newKeyName = {
   _value: '',
   get() {
@@ -63,7 +79,7 @@ function numOfVerifiedMfas(mfa) {
 }
 
 export const remove = async (id) => {
-  await api.delete(`mfa/${id}`)
+  await removing(() => api.delete(`mfa/${id}`))
 
   const type = Object.keys(mfa).find((key) => mfa[key].id === id)
   mfa[type] = {}
@@ -87,7 +103,7 @@ export const verifyWebauthn = async (id, verification = '', label = '') => {
 }
 
 export const removeWebauthn = async (mfaId, webauthnId) => {
-  await api.delete(`mfa/${mfaId}/webauthn/${webauthnId}`)
+  await removing(() => api.delete(`mfa/${mfaId}/webauthn/${webauthnId}`))
   const index = mfa.keys.data.findIndex((m) => m.id === webauthnId)
   if (index > -1) {
     mfa.keys.data.splice(index, 1)

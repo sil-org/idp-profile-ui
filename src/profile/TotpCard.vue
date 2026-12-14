@@ -37,10 +37,15 @@
 
     <template #actions>
       <v-spacer />
-      <v-btn v-if="meta.created_utc" :href="`#/2sv/change/${meta.id}`" color="primary" variant="outlined">
+      <v-btn
+        v-if="meta.created_utc && !isLastMfa()"
+        :href="`#/2sv/change/${meta.id}`"
+        color="primary"
+        variant="outlined"
+      >
         {{ $t('profile.index.totpCard.button.change') }}
       </v-btn>
-      <v-btn v-else href="#/2sv/authenticator/intro" color="primary" variant="outlined">
+      <v-btn v-else-if="!meta.created_utc" href="#/2sv/authenticator/intro" color="primary" variant="outlined">
         {{ $t('global.button.add') }}
       </v-btn>
       <MfaCardRemove v-if="meta.created_utc" :mfa-id="String(meta.id)" />
@@ -53,6 +58,7 @@ import { formatDate } from '@/global/filters'
 import Attribute from './Attribute.vue'
 import MfaCardLabel from './MfaCardLabel.vue'
 import MfaCardRemove from './MfaCardRemove.vue'
+import { isLastMfa } from '@/global/mfa'
 import { ref } from 'vue'
 
 defineProps({

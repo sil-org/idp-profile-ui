@@ -12,7 +12,7 @@ import CodesIntro from './codes/Intro.vue'
 import New from './codes/New.vue'
 import Change from './Change.vue'
 import Removed from './Removed.vue'
-import mfa from '@/global/mfa'
+import mfa, { isLastMfa, retrieve } from '@/global/mfa'
 
 export default [
   {
@@ -93,6 +93,11 @@ export default [
   {
     path: '/2sv/change/:id',
     component: Change,
+    // replacing a method starts by removing it, which is not allowed for the last one
+    beforeEnter: async () => {
+      await retrieve()
+      return isLastMfa() ? '/profile' : true
+    },
   },
   {
     path: '/2sv/removed',
