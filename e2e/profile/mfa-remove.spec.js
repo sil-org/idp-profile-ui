@@ -26,6 +26,7 @@ test.describe('removing the last 2SV method', () => {
       const removeButton = page.getByRole('button', { name: 'Remove' })
       await expect(removeButton).toHaveCount(1)
       await expect(removeButton).toBeDisabled()
+      await expect(removeButton).toHaveCSS('opacity', '0.26')
 
       await removeButton.hover()
       await expect(page.getByText(LAST_ONE)).toBeVisible()
@@ -81,6 +82,8 @@ test.describe('removing the last 2SV method', () => {
     })
     const removeButtons = page.getByRole('button', { name: 'Remove' })
     await expect(removeButtons).toHaveCount(2)
+    await expect(removeButtons.first()).toBeEnabled()
+    await expect(removeButtons.first()).toHaveCSS('opacity', '1')
     await removeButtons.first().click()
 
     await expect.poll(() => api.callsTo('DELETE', 'mfa/101')).toHaveLength(1)

@@ -45,3 +45,12 @@ export default {
   },
 }
 </script>
+
+<style scoped>
+/* matches vuetify's own .v-btn--disabled opacity; we can't use the disabled prop because it
+   also sets pointer-events: none, which would suppress the tooltip explaining the block */
+.v-btn[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.26;
+}
+</style>
