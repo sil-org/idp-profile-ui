@@ -3,9 +3,10 @@ import eventBus from './eventBus'
 import registerComponents from '@/global/components'
 import { api, i18n, returnTo, router, user, vuetify } from './plugins'
 import { createApp } from 'vue'
-import { browserTracingIntegration, init as sentryInit, replayIntegration } from '@sentry/vue'
+import { browserTracingIntegration, init as sentryInit } from '@sentry/vue'
 import VueSanitize from 'vue-sanitize-directive'
 import { HTTP_STATUS_FORBIDDEN, HTTP_STATUS_NOT_FOUND, HTTP_STATUS_UNAUTHORIZED } from './consts'
+import replayOptions from '@/plugins/sentryReplay'
 import scrubSecrets from '@/plugins/scrubSecrets'
 
 const app = createApp(App)
@@ -52,10 +53,13 @@ async function main() {
   if (location.hostname !== 'profile.gtis.guru') {
     console.info('Environment:', location.hostname, 'Release:', release, 'DSN:', dsn)
 
+    const { integrations: replayIntegrations, ...replaySampleRates } = replayOptions(router)
+
     sentryInit({
       app,
       dsn,
-      integrations: [browserTracingIntegration({ router }), replayIntegration()],
+      integrations: [browserTracingIntegration({ router }), ...replayIntegrations],
+      ...replaySampleRates,
       environment: location.hostname,
       // Preserve the pre-v10.4 default of inferring the user's info,
       // `sendDefaultPii: true` (now deprecated) would also enable.
@@ -70,10 +74,6 @@ async function main() {
       // Set `tracePropagationTargets` to control for which URLs distributed tracing should be enabled
       // tracePropagationTargets: ['localhost', /^https:\/\/yourserver\.io\/api/],
 
-      // Capture Replay for 10% of all sessions,
-      // plus for 100% of sessions with an error
-      replaysSessionSampleRate: 0.1,
-      replaysOnErrorSampleRate: 1.0,
       beforeSend(event, hint) {
         const status = hint.originalException?.status
         if (

@@ -110,6 +110,9 @@ By default the app is built to be served from the root of its domain (e.g., `htt
 from a subdirectory instead, set `VITE_BASE_PATH`, e.g., `VITE_BASE_PATH=/profile/` for `https://login.example.org/profile/`.
 The API's `UI_URL` and the IdP's links to the UI (`PROFILE_URL` and the password URLs) must then include that path too.
 
+Sentry Session Replay is off by default because this app handles passwords, 2SV secrets and login links. To turn it on,
+build with `VITE_SENTRY_REPLAY=true`, but read the comments in `src/plugins/sentryReplay.js` first.
+
 ## Step 2 – Customizations
 
 The following files should be replaced before running the build.
