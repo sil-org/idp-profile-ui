@@ -6,6 +6,7 @@ import { createApp } from 'vue'
 import { browserTracingIntegration, init as sentryInit, replayIntegration } from '@sentry/vue'
 import VueSanitize from 'vue-sanitize-directive'
 import { HTTP_STATUS_FORBIDDEN, HTTP_STATUS_NOT_FOUND, HTTP_STATUS_UNAUTHORIZED } from './consts'
+import scrubSecrets from '@/plugins/scrubSecrets'
 
 const app = createApp(App)
 
@@ -82,8 +83,10 @@ async function main() {
         ) {
           return null
         }
-        return event
+        return scrubSecrets(event)
       },
+      beforeSendTransaction: scrubSecrets,
+      beforeSendSpan: scrubSecrets,
     })
   }
 }
