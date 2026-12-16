@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { test, expect, action } from '../fixtures.js'
 import { backupCodes, generatedCodes, totp, webauthn } from '../mocks/data.js'
 
@@ -17,6 +18,14 @@ test.describe('printable backup codes', () => {
     }
     expect(api.callsTo('POST', 'mfa')[0].body).toEqual({ type: 'backupcode' })
 
+    // Session Replay masks text but not attributes such as href, so the codes must only appear as text.
+    const attributes = await page.evaluate(() =>
+      [...document.querySelectorAll('*')].flatMap((el) => [...el.attributes].map((attr) => attr.value)).join('\n'),
+    )
+    for (const code of generatedCodes) {
+      expect(attributes).not.toContain(code)
+    }
+
     const finish = action(page, 'Finish')
     await expect(finish).toBeDisabled()
 
@@ -24,6 +33,7 @@ test.describe('printable backup codes', () => {
     await action(page, 'Download', { exact: false }).click()
     const download = await downloadPromise
     expect(download.suggestedFilename()).toBe('Acme--printable-codes.txt')
+    expect(await readFile(await download.path(), 'utf8')).toBe(['Acme', ...generatedCodes].join('\r\n'))
 
     await expect(finish).toBeEnabled()
     await finish.click()
