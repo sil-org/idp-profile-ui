@@ -45,13 +45,11 @@
       </v-btn>
 
       <v-btn
-        :href="`data:text/plain,${encodedData}`"
-        :download="`${$idpConfig.idpName}--printable-codes.txt`"
         color="secondary"
         :variant="!mobile ? 'outlined' : undefined"
         :icon="mobile"
         class="mr-0 mr-sm-4 mx-4 mx-sm-0"
-        @click="gotEm = true"
+        @click="download"
       >
         <span v-if="!mobile">{{ $t('2sv.codes.new.button.download') }}</span>
 
@@ -141,8 +139,8 @@ export default {
     idpConfig() {
       return this.idpConfig
     },
-    encodedData() {
-      return encodeURIComponent(`${this.$idpConfig.idpName}\r\n${this.codes.join('\r\n')}`)
+    codesText() {
+      return `${this.$idpConfig.idpName}\r\n${this.codes.join('\r\n')}`
     },
     mobile() {
       const { xs } = useDisplay()
@@ -173,8 +171,20 @@ export default {
 
       this.printing = false
     },
+    download() {
+      // Keep the codes out of DOM attributes: Sentry Session Replay records href values unmasked.
+      const url = URL.createObjectURL(new Blob([this.codesText], { type: 'text/plain' }))
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `${this.$idpConfig.idpName}--printable-codes.txt`
+      link.click()
+      // Some browsers start the download asynchronously, so don't revoke the URL right away.
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+
+      this.gotEm = true
+    },
     async copy() {
-      await navigator.clipboard.writeText(`${this.$idpConfig.idpName}\r\n${this.codes.join('\r\n')}`)
+      await navigator.clipboard.writeText(this.codesText)
       this.copied = true
       this.gotEm = true
     },
