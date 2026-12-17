@@ -60,7 +60,8 @@ export default defineConfig({
       command: `vite build --mode e2e --outDir dist-e2e && vite preview --mode e2e --outDir dist-e2e --host localhost --port ${PORT} --strictPort`,
       url: `http://localhost:${PORT}`,
       // Overrides any VITE_BASE_PATH in .env.local or the shell, so this build is always served from the root.
-      env: { VITE_BASE_PATH: '/' },
+      // The DSN is fake, and tests answer its requests themselves, so nothing reaches Sentry.
+      env: { VITE_BASE_PATH: '/', VITE_SENTRY_DSN: 'https://key@sentry.invalid/1' },
       reuseExistingServer: !isCI,
       timeout: 180_000,
     },
