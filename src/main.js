@@ -1,7 +1,7 @@
 import App from './App.vue'
 import eventBus from './eventBus'
 import registerComponents from '@/global/components'
-import { api, i18n, returnTo, router, user, vuetify } from './plugins'
+import { api, i18n, router, user, vuetify } from './plugins'
 import { createApp } from 'vue'
 import { browserTracingIntegration, init as sentryInit, replayIntegration } from '@sentry/vue'
 import VueSanitize from 'vue-sanitize-directive'
@@ -39,7 +39,6 @@ async function main() {
 
   registerComponents(app)
   app.use(i18n)
-  app.use(returnTo)
   app.use(router)
   app.use(vuetify)
   app.use(VueSanitize)

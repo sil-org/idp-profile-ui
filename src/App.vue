@@ -27,14 +27,6 @@
     <v-main>
       <LoadingIndicator class="ma-0" />
 
-      <v-row no-gutters>
-        <v-spacer />
-
-        <v-btn v-if="returnTo.url" :href="returnTo.url" size="small" variant="text" color="secondary">
-          return to {{ returnTo.url }}
-        </v-btn>
-      </v-row>
-
       <v-container>
         <v-dialog v-model="isModalOpen" max-width="400" @after-leave="closeModal">
           <v-card>
@@ -65,7 +57,6 @@
 import HelpButton from './help/HelpButton.vue'
 import logo from '@/assets/logo.png'
 import user from '@/plugins/user'
-import returnTo from '@/plugins/returnTo'
 import eventBus from '@/eventBus'
 import { ref, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
