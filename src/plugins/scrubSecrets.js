@@ -1,12 +1,21 @@
 const REDACTED = '[redacted]'
 
-// Secrets in page and API URLs. `invite` may be URL-encoded when it is part of a ReturnTo parameter.
+// Secrets in page and API URLs. A URL inside a ReturnTo parameter is URL-encoded (`/` is `%2F`, `=` is `%3D`), and once
+// more (`%252F`) each time it is nested in another one. Each secret is removed up to the next unencoded delimiter, since
+// `%` can be part of it. In an encoded URL that may also remove what follows the secret.
+const SLASH = '(?:/|%(?:25)*2F)'
+const EQUALS = '(?:=|%(?:25)*3D)'
+const VALUE = '[^/?&#\\s"\']+'
+
 const URL_SECRETS = [
-  [/(\binvite(?:=|%3D))[^&#%\s"']+/gi, `$1${REDACTED}`],
+  [new RegExp(`(invite${EQUALS})[^&#\\s"']+`, 'gi'), `$1${REDACTED}`],
   // /password/reset/:id/verify/:code, /reset/:id/verify/:code and the API's reset/:id/validate
-  [/(\breset\/)[^/?#\s"']+(\/(?:verify|validate)\b)(\/[^/?#\s"']+)?/gi, `$1${REDACTED}$2`],
+  [
+    new RegExp(`(reset${SLASH})${VALUE}?(${SLASH}(?:verify|validate)\\b)(?:${SLASH}${VALUE})?`, 'gi'),
+    `$1${REDACTED}$2`,
+  ],
   // /password/recovery/:id/verify/:code
-  [/(\brecovery\/[^/?#\s"']+\/verify\/)[^/?#\s"']+/gi, `$1${REDACTED}`],
+  [new RegExp(`(recovery${SLASH}${VALUE}?${SLASH}verify${SLASH})${VALUE}`, 'gi'), `$1${REDACTED}`],
 ]
 
 // Sentry's router integration also records each route parameter and query value by name.
