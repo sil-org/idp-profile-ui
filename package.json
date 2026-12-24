@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@simplewebauthn/browser": "^13.0.0",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "date-fns": "^2.28.0",
     "sass-loader": "^10.1.1",
     "vite": "^6.4.6",
